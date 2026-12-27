@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fale com a PowerUpCode sobre seu próximo projeto digital.">
+    <meta name="theme-color" content="#111411">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/portfolio.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <title>Contato | PowerUpCode</title>
+</head>
+<body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="wordmark" href="index.html#home" aria-label="PowerUpCode, início">
+                <span class="wordmark-symbol" aria-hidden="true">⚡</span>
+                <span>PowerUp<span class="wordmark-code">Code</span></span>
+            </a>
+            <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="site-menu" aria-expanded="false">
+                <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+            </button>
+            <nav class="site-nav" id="site-menu" aria-label="Navegação principal">
+                <ul>
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="sobre.html">Sobre</a></li>
+                    <li><a href="projetos.html">Projetos</a></li>
+                    <li><a href="contato.html" aria-current="page">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="subpage-main" id="conteudo">
+        <section class="subpage-hero" aria-labelledby="contact-page-title">
+            <div class="subpage-hero-inner">
+                <nav class="breadcrumbs" aria-label="Você está em">
+                    <a href="index.html#home">Início</a><span aria-hidden="true">/</span><span>Contato</span>
+                </nav>
+                <p class="section-kicker"><span>01 /</span> Vamos conversar</p>
+                <h1 id="contact-page-title">Sua próxima ideia começa <span>por aqui.</span></h1>
+                <p>Conte um pouco do que você precisa. Eu retorno para entender o projeto e os próximos passos.</p>
+            </div>
+        </section>
+
+        <section class="subpage-content" id="formulario" aria-label="Formulário e informações de contato">
+            <div class="contact-layout">
+                <section class="contact-form-panel" aria-labelledby="form-title">
+                    <h2 id="form-title">Me conte sobre o projeto</h2>
+                    <p>Os campos marcados com * são obrigatórios.</p>
+                    <form class="contact-form" id="contact-form">
+                        <div class="form-field">
+                            <label for="contact-name">Seu nome *</label>
+                            <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Como posso te chamar?" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="contact-email">Seu e-mail *</label>
+                            <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" required>
+                        </div>
+                        <div class="form-field form-field-full">
+                            <label for="contact-project">Sobre o que vamos conversar? *</label>
+                            <select id="contact-project" name="project" required>
+                                <option value="" disabled selected>Selecione uma opção</option>
+                                <option value="Front-end">Site ou interface front-end</option>
+                                <option value="Back-end">Sistema ou integração back-end</option>
+                                <option value="Nimbus">Projeto Nimbus</option>
+                                <option value="Blackcraft">Projeto Blackcraft</option>
+                                <option value="Lobo">Projeto Lobo</option>
+                                <option value="PowerUpCode">Projeto PowerUpCode</option>
+                                <option value="Outro projeto">Outro projeto</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="budget-service">Tipo de serviço *</label>
+                            <select id="budget-service" name="service" required>
+                                <option value="" disabled selected>Selecione o serviço</option>
+                                <option value="Landing page">Landing page</option>
+                                <option value="Site institucional">Site institucional</option>
+                                <option value="Loja virtual">Loja virtual</option>
+                                <option value="Sistema web">Sistema web</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="extra-pages">Páginas extras</label>
+                            <input id="extra-pages" name="extra_pages" type="number" min="0" max="30" value="0" inputmode="numeric">
+                        </div>
+                        <fieldset class="form-field form-field-full budget-extras">
+                            <legend>Opcionais</legend>
+                            <label class="budget-extra"><input type="checkbox" name="extras" value="Conteúdo para o site" data-budget-addon="content"><span>Conteúdo para o site</span><strong>+ R$ 350</strong></label>
+                            <label class="budget-extra"><input type="checkbox" name="extras" value="SEO inicial" data-budget-addon="seo"><span>SEO inicial</span><strong>+ R$ 450</strong></label>
+                            <label class="budget-extra"><input type="checkbox" name="extras" value="Integração com API" data-budget-addon="api"><span>Integração com API</span><strong>+ R$ 700</strong></label>
+                        </fieldset>
+                        <div class="form-field form-field-full">
+                            <label for="contact-message">Sua mensagem *</label>
+                            <textarea id="contact-message" name="message" placeholder="Descreva brevemente sua ideia, prazo ou dúvida..." required></textarea>
+                        </div>
+                        <div class="form-field-full">
+                            <div class="estimate-panel" aria-live="polite">
+                                <div>
+                                    <strong>Estimativa inicial</strong>
+                                    <p id="estimate-breakdown">Selecione um serviço para calcular.</p>
+                                </div>
+                                <output id="estimate-total" for="budget-service extra-pages">—</output>
+                            </div>
+                            <p class="estimate-disclaimer">Valores de exemplo, editáveis no código. O orçamento final depende do escopo combinado.</p>
+                            <button class="contact-submit" type="submit">Preparar mensagem <span aria-hidden="true">↗</span></button>
+                            <p class="form-status" aria-live="polite"></p>
+                        </div>
+                    </form>
+                </section>
+
+                <aside class="contact-details" aria-labelledby="contact-details-title">
+                    <p class="section-kicker"><span>02 /</span> Contato direto</p>
+                    <h2 id="contact-details-title">Também estou por aqui.</h2>
+                    <div class="contact-detail">
+                        <i class="fa-solid fa-at" aria-hidden="true"></i>
+                        <div><h3>Email</h3><a href="mailto:powerupcode@gmail.com">powerupcode@gmail.com</a></div>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                        <div><h3>Telefone</h3><a href="tel:+5581989892525">(81) 98989-2525</a></div>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                        <div><h3>Localização</h3><p>Recife - PE, Brasil</p></div>
+                    </div>
+                    <a class="contact-direct-link" href="mailto:powerupcode@gmail.com">Escrever um email <span aria-hidden="true">↗</span></a>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-main">
+            <div class="footer-brand">
+                <h2><span>Power Up</span>CODE</h2>
+                <p>Código é poder. Segurança, performance e design moderno.</p>
+            </div>
+            <div class="footer-columns">
+                <nav class="footer-column" aria-label="Navegação do rodapé">
+                    <h3>Navegação</h3>
+                    <ul><li><a href="index.html#home">Home</a></li><li><a href="sobre.html">Sobre</a></li><li><a href="projetos.html">Projetos</a></li><li><a href="contato.html">Contato</a></li></ul>
+                </nav>
+                <div class="footer-column">
+                    <h3>Redes sociais</h3>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a>
+                        <div class="social-instagram"><a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><img class="footer-ray" src="img/Vector.svg" alt="" aria-hidden="true"></div>
+                        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Contato</h3>
+                    <ul class="contact-list">
+                        <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Recife - PE</span></li>
+                        <li><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+5581989892525">(81) 98989-2525</a></li>
+                        <li><i class="fa-solid fa-at" aria-hidden="true"></i><a href="mailto:powerupcode@gmail.com">powerupcode@gmail.com</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom"><p>© Todos os direitos reservados PowerUpCode 2026</p><a class="back-to-top" href="#conteudo">Voltar ao topo ↑</a></div>
+    </footer>
+
+    <script src="assets/javascript/menu.js"></script>
+</body>
+</html>
