@@ -39,21 +39,29 @@ const contactForm = document.querySelector('#contact-form');
 if (contactForm) {
     const projectSelect = contactForm.querySelector('[name="project"]');
     const serviceSelect = contactForm.querySelector('[name="service"]');
-    const extraPagesInput = contactForm.querySelector('[name="extra_pages"]');
+    const pagesInput = contactForm.querySelector('[name="pages"]');
+    const deadlineSelect = contactForm.querySelector('[name="deadline"]');
     const estimateOutput = contactForm.querySelector('#estimate-total');
     const estimateBreakdown = contactForm.querySelector('#estimate-breakdown');
     const projectFromUrl = new URLSearchParams(window.location.search).get('projeto');
     const servicePrices = {
-        'Landing page': 1200,
-        'Site institucional': 2400,
-        'Loja virtual': 4500,
-        'Sistema web': 6000
+        'Landing page': { pricePerPage: 300, minimum: 300 },
+        'Site institucional': { pricePerPage: 500, minimum: 3000 },
+        'Loja virtual': { pricePerPage: 800, minimum: 5000 },
+        'Sistema web': { pricePerPage: 900, minimum: 5000 }
     };
-    const extraPagePrice = 180;
+    const deadlineMultipliers = {
+        urgent: { value: 1.5, label: 'Até 7 dias' },
+        fast: { value: 1.25, label: '8 a 14 dias' },
+        normal: { value: 1.1, label: '15 a 30 dias' },
+        flexible: { value: 1, label: 'Mais de 30 dias' }
+    };
     const addonPrices = {
-        content: 350,
+        content: 300,
         seo: 450,
-        api: 700
+        api: 700,
+        auth: 1200,
+        payment: 1500
     };
     const currency = new Intl.NumberFormat('pt-BR', {
         style: 'currency',
@@ -74,17 +82,24 @@ if (contactForm) {
             return null;
         }
 
-        const extraPages = Number(extraPagesInput.value) || 0;
+        const pages = Math.max(1, Number(pagesInput.value) || 1);
         const selectedAddons = Array.from(contactForm.querySelectorAll('[data-budget-addon]:checked'));
         const addonsTotal = selectedAddons.reduce((total, addon) => total + addonPrices[addon.dataset.budgetAddon], 0);
-        const total = servicePrices[service] + (extraPages * extraPagePrice) + addonsTotal;
+        const deadline = deadlineSelect.value;
+        const deadlineOption = deadlineMultipliers[deadline];
+        const basePagesTotal = servicePrices[service].pricePerPage * pages;
+        const serviceBase = Math.max(basePagesTotal, servicePrices[service].minimum);
+        const subtotal = serviceBase + addonsTotal;
+        const multiplier = deadlineOption ? deadlineOption.value : 1;
+        const total = Math.round(subtotal * multiplier);
 
         estimateOutput.textContent = currency.format(total);
-        estimateBreakdown.textContent = `${service} + ${extraPages} página(s) extra(s) + ${selectedAddons.length} adicional(is)`;
+        estimateBreakdown.textContent = `${pages} página(s) · ${currency.format(serviceBase)} de base + ${selectedAddons.length} exigência(s) · Prazo: ${deadlineOption ? deadlineOption.label : 'a definir'}`;
 
         return {
             service,
-            extraPages,
+            pages,
+            deadline: deadlineOption ? deadlineOption.label : 'A definir',
             addons: selectedAddons.map((addon) => addon.value),
             total
         };
@@ -106,8 +121,9 @@ if (contactForm) {
             `Email: ${formData.get('email')}`,
             `Projeto: ${project}`,
             `Serviço: ${estimate.service}`,
-            `Páginas extras: ${estimate.extraPages}`,
-            `Adicionais: ${estimate.addons.join(', ') || 'Nenhum'}`,
+            `Quantidade de páginas: ${estimate.pages}`,
+            `Prazo de entrega: ${estimate.deadline}`,
+            `Exigências: ${estimate.addons.join(', ') || 'Nenhuma'}`,
             `Estimativa inicial: ${currency.format(estimate.total)}`,
             '',
             'Mensagem:',

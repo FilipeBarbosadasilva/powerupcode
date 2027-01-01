@@ -87,14 +87,26 @@
                             </select>
                         </div>
                         <div class="form-field">
-                            <label for="extra-pages">Páginas extras</label>
-                            <input id="extra-pages" name="extra_pages" type="number" min="0" max="30" value="0" inputmode="numeric">
+                            <label for="project-pages">Quantidade de páginas *</label>
+                            <input id="project-pages" name="pages" type="number" min="1" max="30" value="1" inputmode="numeric" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="project-deadline">Prazo de entrega *</label>
+                            <select id="project-deadline" name="deadline" required>
+                                <option value="" disabled selected>Selecione o prazo</option>
+                                <option value="urgent">Até 7 dias</option>
+                                <option value="fast">Entre 8 e 14 dias</option>
+                                <option value="normal">Entre 15 e 30 dias</option>
+                                <option value="flexible">Mais de 30 dias</option>
+                            </select>
                         </div>
                         <fieldset class="form-field form-field-full budget-extras">
-                            <legend>Opcionais</legend>
-                            <label class="budget-extra"><input type="checkbox" name="extras" value="Conteúdo para o site" data-budget-addon="content"><span>Conteúdo para o site</span><strong>+ R$ 350</strong></label>
+                            <legend>Exigências do projeto</legend>
+                            <label class="budget-extra"><input type="checkbox" name="extras" value="Conteúdo para o site" data-budget-addon="content"><span>Conteúdo para o site</span><strong>+ R$ 300</strong></label>
                             <label class="budget-extra"><input type="checkbox" name="extras" value="SEO inicial" data-budget-addon="seo"><span>SEO inicial</span><strong>+ R$ 450</strong></label>
                             <label class="budget-extra"><input type="checkbox" name="extras" value="Integração com API" data-budget-addon="api"><span>Integração com API</span><strong>+ R$ 700</strong></label>
+                            <label class="budget-extra"><input type="checkbox" name="extras" value="Área com login" data-budget-addon="auth"><span>Área com login</span><strong>+ R$ 1.200</strong></label>
+                            <label class="budget-extra"><input type="checkbox" name="extras" value="Pagamento online" data-budget-addon="payment"><span>Pagamento online</span><strong>+ R$ 1.500</strong></label>
                         </fieldset>
                         <div class="form-field form-field-full">
                             <label for="contact-message">Sua mensagem *</label>
@@ -106,9 +118,9 @@
                                     <strong>Estimativa inicial</strong>
                                     <p id="estimate-breakdown">Selecione um serviço para calcular.</p>
                                 </div>
-                                <output id="estimate-total" for="budget-service extra-pages">—</output>
+                                <output id="estimate-total" for="budget-service project-pages project-deadline">—</output>
                             </div>
-                            <p class="estimate-disclaimer">Valores de exemplo, editáveis no código. O orçamento final depende do escopo combinado.</p>
+                            <p class="estimate-disclaimer">Estimativa baseada em páginas, exigências e prazo. Prazos mais curtos podem aumentar o valor.</p>
                             <button class="contact-submit" type="submit">Preparar mensagem <span aria-hidden="true">↗</span></button>
                             <p class="form-status" aria-live="polite"></p>
                         </div>
