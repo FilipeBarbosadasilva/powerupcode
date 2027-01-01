@@ -505,28 +505,40 @@ img {
     display: grid;
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .skill-item {
+    position: relative;
     display: flex;
-    min-height: 224px;
+    min-height: 210px;
     padding: 26px 18px 22px;
     flex-direction: column;
     align-items: flex-start;
     justify-content: space-between;
     border-right: 1px solid var(--line);
+    background: transparent;
+    transition: background 180ms ease, transform 180ms ease;
 }
 
-.skill-item:last-child {
+.skill-item:nth-child(3n) {
     border-right: 0;
+}
+
+.skill-item:nth-child(n + 4) {
+    border-top: 1px solid var(--line);
+}
+
+.skill-item:hover {
+    background: var(--white);
+    transform: translateY(-3px);
 }
 
 .skill-topline {
     display: flex;
     width: 100%;
     justify-content: space-between;
-    color: #92998f;
+    color: var(--muted);
     font-family: var(--font-display);
     font-size: 10px;
     font-weight: 700;
@@ -536,7 +548,17 @@ img {
     width: 58px;
     height: 58px;
     object-fit: contain;
-    filter: hue-rotate(38deg) saturate(0.42) brightness(1.12);
+    filter: saturate(1.08);
+}
+
+.skill-item .skill-database {
+    width: 58px;
+    height: 58px;
+    padding: 0;
+    object-fit: contain;
+    border-radius: 50%;
+    background: #91c968;
+    filter: none;
 }
 
 .skill-item h3 {
@@ -552,6 +574,8 @@ img {
     font-size: 12px;
     line-height: 1.4;
 }
+
+/*03 Áreas de atuação*/
 
 .projects-section {
     padding: 88px 0 96px;
@@ -1159,6 +1183,11 @@ img {
     }
 
     .skill-item img {
+        width: 48px;
+        height: 48px;
+    }
+
+    .skill-item .skill-database {
         width: 48px;
         height: 48px;
     }
